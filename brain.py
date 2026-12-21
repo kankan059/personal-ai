@@ -21,7 +21,7 @@ def ensure_ollama():
     try:request('version')
     except OSError:
         if not server or server.poll()!=None:
-            server=sp.Popen([str(Path(os.environ['LOCALAPPDATA'])/'Programs/Ollama/ollama.exe'),'serve'],env=dict(os.environ,OLLAMA_HOST='127.0.0.1:11434',OLLAMA_NO_CLOUD='1',OLLAMA_NUM_PARALLEL='1'),creationflags=sp.CREATE_NO_WINDOW)
+            server=sp.Popen([shutil.which('ollama.exe') or str(Path(os.environ['LOCALAPPDATA'])/'Programs/Ollama/ollama.exe'),'serve'],env=dict(os.environ,OLLAMA_HOST='127.0.0.1:11434',OLLAMA_NO_CLOUD='1',OLLAMA_NUM_PARALLEL='1'),creationflags=sp.CREATE_NO_WINDOW)
         for _ in range(35):
             time.sleep(.3)
             try:request('version');break
