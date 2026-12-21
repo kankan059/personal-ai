@@ -1,0 +1,9 @@
+Mira 8.1  /  Offline desktop assistant
+
+This is an online installer for Windows 11 x64. Allow about 15 GB of free space. Use the default folder and close running copies before updating.
+
+Setup uses WinGet to install missing Python 3.12 and Ollama, installs Python packages and downloads models from their publishers. Windows may ask for approval. Leave the download window open until setup finishes.
+
+Uncheck the download task to postpone this work until first launch. Local AI features work offline after setup.
+
+Uninstall removes program files and shortcuts. Local chats, preferences, environments and model downloads remain on disk. Python and Ollama are shared with other applications.

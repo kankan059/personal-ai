@@ -10,7 +10,15 @@ Ask questions about a screenshot, work through a C++ exercise, practise spoken E
 
 Use 64-bit Windows 11 with **WinGet**, an internet connection for installation and approximately **15 GB of free disk space**. The reference laptop has 16 GB of RAM, a Core Ultra 5 125H, Intel Arc graphics and Intel AI Boost. Performance depends on the hardware and drivers. Intel acceleration is optional.
 
-### Option A · No Git required
+### Recommended · Windows installer
+
+1. [Download Mira Setup for Windows x64](https://github.com/kankan059/personal-ai/releases/latest/download/Mira-Setup-8.1.0-x64.exe) from [GitHub Releases](https://github.com/kankan059/personal-ai/releases).
+2. Run the installer. Keep **Create a Mira shortcut on my desktop** and **Install dependencies and download AI models now** selected. Leave the download window open.
+3. Launch **Mira** from the Desktop or Start menu. Use **Repair Mira** from the Start menu if a download fails.
+
+This installer is unsigned. Windows SmartScreen may display a warning. Check the source and compare the SHA-256 digest with the release checksum before running it. The installer needs internet during setup. Uninstalling retains local data and downloaded dependencies under the installation directory.
+
+### Option A · Source ZIP
 
 1. [Download the source ZIP](https://github.com/kankan059/personal-ai/archive/refs/heads/main.zip) and extract it into a writable folder.
 2. Double-click **Setup.cmd**. Read the installation notice and press a key. Windows may prompt for installation approval.
@@ -99,6 +107,10 @@ Run these checks from the project folder after setup.
 ```
 
 The call test is simulated. Some additional audio tests use a private `sample.wav` fixture that is intentionally excluded from Git.
+
+### Build the installer
+
+Install Inno Setup 6, then run `.\packaging\build.ps1` from a clean checkout. The build stages tracked files from Git HEAD and writes the installer and SHA-256 checksum to `dist`. Use a fresh staging directory for each build.
 
 ## Third-party assets
 

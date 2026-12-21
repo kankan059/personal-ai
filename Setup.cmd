@@ -9,6 +9,8 @@ powershell.exe -NoProfile -Command "& { $ErrorActionPreference='Stop'; function 
 if errorlevel 1 goto failed
 ".venv\Scripts\python.exe" -X utf8 install_mira.py
 if errorlevel 1 goto failed
+> .mira-ready echo 8.1.0
+if errorlevel 1 goto failed
 echo Ready. Open Start Behen AI.cmd to launch Mira.
 if /i not "%~1"=="--yes" pause
 exit /b 0
