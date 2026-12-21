@@ -1,10 +1,28 @@
-# Mira V4 • Your offline study and desktop assistant
+# Mira 8.1 • Offline study and desktop assistant
 
-**Start here.** Open the `behen ai` folder and double-click **Start Behen AI.cmd**. Look for **Mira 4.0** in the title bar. No ChatGPT subscription, API key or monthly credits are required for the installed local features. You can use Mira after your plan expires.
+Mira is a Windows desktop project for English and Hinglish conversations, coding lessons, voice calls and local image analysis. The app uses Python 3.12, Tkinter, Ollama and OpenVINO.
+
+**Source-only repository.** A fresh clone needs the Python dependencies and model assets before launch. Chat history, personal instructions, private course notes, databases, audio samples and downloaded models are excluded. The launch scripts assume Python is installed under C:\Python312. See the V6 through V8.1 sections below for the current features.
+
+On an installed copy, run **Start Behen AI.cmd**. To keep course notes elsewhere, put the absolute path of their folder on one line in a local file named **course-root.local**. Without it, Mira searches the parent folder. Audio tests require a local 16 kHz mono PCM speech sample named **sample.wav**.
+
+
+## V4.2 • Offline document export
+Click Save notes on a reply, or type a topic and press Make notes. Use Edit MD to adjust the document and Preview to inspect it. Save .md, Save PDF and Save DOCX each write a separate copy in Notes. The chat Export button still saves a transcript. Include “with a table and code example” in the request to ask for both. The PDF uses local Edge or Chrome with a temporary profile and blocked external content. Desktop Word is a fallback. DOCX uses the local docdeps folder. No paid service or remote conversion is required. See notebook.py, note_export.py, local_print.py and reply_layout.py.
+
+
+## V4.1 • Markdown notebook
+
+Type “Make .md notes on Git Day 1” or enter a topic and click **Make notes**. In the preview, choose **Edit MD**, check the content and click **Save .md**. Use **Save notes** below any reply to turn it into a note. **My files** opens the local Notes folder. Saved notes get a date prefix and a new suffix on duplicate names. The draft also remains in chat. Deleting a chat does not delete a separately saved note. Enter sends and Shift + Enter inserts a new line. **Copy code** copies a fenced code block.
+
+The notebook.py module implements the Markdown workflow. Run python -X utf8 test_notebook.py to test the preview and save path. The Git Day 1 example lives in Notes/Git-Day-01.md. Notes, settings, chat databases and model assets are excluded from Git by default. A source-only clone requires the local dependencies and models.
+
+
+**Start here.** Open the `behen ai` folder and double-click **Start Behen AI.cmd**. Look for **Mira 8.1** in the title bar. No ChatGPT subscription, API key or monthly credits are required for the installed local features. You can use Mira after your plan expires.
 
 **Aaj ka first step:** Pick one topic, predict an answer before asking for help, then save what you learned. Even 15 minutes counts.
 
-[Moving Mira](#moving-mira) · [PDF and Word](#pdf-and-word) · [Learning to modify Mira](#learning-to-modify-mira) · [Handoff for another AI](context.md)
+[Moving Mira](#moving-mira) · [PDF and Word](#pdf-and-word) · [Learning to modify Mira](#learning-to-modify-mira)
 
 ## Your first five minutes
 
@@ -61,7 +79,7 @@ Chats and learning logs are local memory. The model does not retrain itself when
 
 ## PDF and Word
 
-**V4 exports plain text.** You can still produce DOCX and PDF offline using desktop Microsoft Word if activated.
+**Export saves a text transcript. Save MD saves an individual Markdown note.** You can still produce DOCX and PDF offline using desktop Microsoft Word if activated.
 
 1. Ask Mira to draft the document, for example “Write a two-page revision sheet on recursion with headings, examples and five questions.”
 2. Select and copy just the answer from chat. To keep the whole conversation instead, click **Export**, approve it and open the text file under `Exports`. If Word asks about encoding, choose UTF-8.
@@ -159,5 +177,43 @@ For the next developer or AI assistant, start with [context.md](context.md).
 
 
 
-#   p e r s o n a l - a i  
- 
+
+## Mira V6 • Local brain
+
+Launch Start Behen AI.cmd and open Brain in the top bar. Quality uses qwen3:4b. Light uses qwen3:1.7b. Performance controls speech separately. Both models must already be installed in local Ollama. Neither mode needs an API key.
+
+- Add memory saves a personal preference. You can also type "remember that I like short examples".
+- Thumbs up saves a preferred sample. Correct stores a correction linked to that question. You can also say "Correction, COUNT(column) skips nulls" immediately after a reply. Confirm the prompt.
+- Check asks the selected local model to review a reply. It can make mistakes and does not browse or run code.
+- Import file indexes text from a PDF, DOCX, MD or TXT file. Ask with a distinctive keyword from the text. Local matches list retrieved passages. Reimport after editing. Scanned PDFs need OCR before import.
+- Brain > View shows saved items. Forget removes an item from retrieval. Original documents and chats remain separate. Delete a chat separately if needed.
+
+Saved examples, corrections, facts, file paths and indexed text stay in memory6.sqlite3, a local unencrypted database excluded by *.sqlite*. Chat deletion does not erase feedback. Only selected matches are included in a prompt. This is retrieval, not retraining.
+
+Run python -X utf8 bench6.py qwen3:4b qwen3:1.7b to repeat the small structured-output test. Run python -X utf8 -m unittest test_memory6 to test local retrieval.
+
+## V7 local reasoning and memory
+
+Open Brain to choose Off, Auto or Deep under Answer review. Auto adds a separate local solution pass for selected technical prompts. Deep applies it more broadly. Coaching, hints, simple exact calculations and direct device commands can skip this. Review is slower and the same model can make mistakes twice. Basic arithmetic, some integer-list slices and simple stack questions have local deterministic handlers.
+
+Use Brain > Add memory for preferences. Search, select and edit saved memories or corrections. Pin up to three short facts that matter across subjects. Saved items are ranked by topic overlap using a small English/Hinglish synonym list. Only a bounded excerpt is included. Keep important details near the beginning.
+
+To resume a lesson across chats, choose Brain > Save checkpoint, enter a topic and review the text before saving. Put your next step first. Reuse the same topic name to update it. In a new chat ask "Resume my PostgreSQL lesson". Use Forget to remove the checkpoint from memory. No chat is automatically converted into permanent profile data.
+
+## Mira V8 • Offline vision
+
+Start Behen AI.cmd opens the current app. Use Vision beside My files to open a picture, paste a copied image or capture the primary screen. Check the preview, enter your question and choose Ask offline. Crop sensitive areas before sharing. Only text questions and answers enter chat history. The last image is held in memory for Vision > Ask about last image. Clear it in Vision or switch chats. Each visual request includes that image and the new question, so repeat relevant details in follow-ups.
+
+Quality uses OpenVINO/Qwen3-VL-2B-Instruct-int4-ov in vision8q. Light uses OpenVINO/InternVL2-1B-int4-ov in vision8i. Keep both local folders when moving the project. Model files are excluded from Git. Inference uses Intel GPU with CPU fallback on load failure. Screenshot mode runs a sharpening convolution on Intel NPU with CPU fallback and adds Windows OCR text when available. It does not run the whole language model on the NPU. Use clear close-up crops for small print. Vision results can be incorrect, especially numbers, counts, code and diagrams. The model unloads after about two idle minutes.
+
+Local benchmark commands
+- python -X utf8 bench8.py vision8q GPU
+- python -X utf8 bench8.py vision8i GPU
+
+## Mira 8.1 • Hardware and lessons
+
+Click Usage for a rolling one-minute chart. Windows PDH reports system CPU usage and the busiest GPU and NPU engines. On this laptop Intel AI Boost was identified by running Whisper in isolation and matching the process adapter. The panel infers the NPU as the sole remaining non-display adapter. Missing counters display a dash. Values include other processes.
+
+Whisper uses NPU encoding and CPU decoding. Unclear speech can trigger a second NPU pass. Supertonic uses a background GPU warm-up for short vocoder inputs and checks similarity with the CPU output. Longer inputs stay on CPU. Vision remains on Arc with optional NPU sharpening. A faster individual stage does not guarantee faster overall replies.
+
+In DSA try “lets start with day 1”, “samajh nehi aaya”, Quiz me, Hint and Solution. The built-in starter lesson covers variables and loops. Day 2–4 use the matching course files when available. For other lessons ask “Explain binary search with a small example”. The local model can still make mistakes.
